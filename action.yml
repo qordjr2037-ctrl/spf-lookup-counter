@@ -1,0 +1,44 @@
+name: SPF Lookup Limit Check
+description: Fail CI when an SPF record exceeds the RFC 7208 limit of 10 DNS lookups, counting nested includes and void lookups.
+author: DeskWorks
+branding:
+  icon: mail
+  color: blue
+inputs:
+  domains:
+    description: Domains to check, separated by spaces, commas or new lines
+    required: true
+  limit:
+    description: DNS lookup budget to check against (RFC 7208 maximum is 10; use 8 or 9 to keep room for a new vendor)
+    required: false
+    default: "10"
+  fail-on:
+    description: "When to fail the step: permerror (too many lookups or void lookups), error (any problem, including missing SPF), never"
+    required: false
+    default: permerror
+  resolver:
+    description: Optional DNS server host:port, for example 1.1.1.1:53
+    required: false
+    default: ""
+outputs:
+  max-lookups:
+    description: Highest DNS lookup count among the checked domains
+    value: ${{ steps.check.outputs.max-lookups }}
+  status:
+    description: Worst status among the checked domains (ok, none, error, permerror)
+    value: ${{ steps.check.outputs.status }}
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-go@v5
+      with:
+        go-version: "1.22"
+        cache: false
+    - id: check
+      shell: bash
+      env:
+        INPUT_DOMAINS: ${{ inputs.domains }}
+        INPUT_LIMIT: ${{ inputs.limit }}
+        INPUT_FAIL_ON: ${{ inputs.fail-on }}
+        INPUT_RESOLVER: ${{ inputs.resolver }}
+      run: bash "${{ github.action_path }}/action.sh"

@@ -14,6 +14,34 @@ go install github.com/qordjr2037-ctrl/spf-lookup-counter@latest
 
 No install? Use the browser version: [SPF, DKIM and DMARC checker](https://qordjr2037-ctrl.github.io/b2b-free-tools/spf-dkim-dmarc-checker/).
 
+## GitHub Action
+
+Fail a pull request or a scheduled job before a DNS change pushes your SPF record past the limit:
+
+```yaml
+name: spf
+on:
+  schedule: [{cron: "17 6 * * 1"}]
+  workflow_dispatch:
+jobs:
+  spf:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: qordjr2037-ctrl/spf-lookup-counter@v1
+        with:
+          domains: example.com, mail.example.com
+          limit: 9
+```
+
+| input | default | meaning |
+|---|---|---|
+| `domains` | (required) | domains separated by spaces, commas or new lines |
+| `limit` | `10` | lookup budget; 8 or 9 keeps room for the next vendor |
+| `fail-on` | `permerror` | `permerror`, `error` (also missing SPF) or `never` |
+| `resolver` | system | DNS server such as `1.1.1.1:53` |
+
+Outputs `max-lookups` and `status`, and a table per domain in the job summary.
+
 ## Use
 
 ```
