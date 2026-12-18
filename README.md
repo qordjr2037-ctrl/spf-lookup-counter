@@ -12,6 +12,8 @@ RFC 7208 section 4.6.4 allows at most **10 DNS-querying terms** (`include`, `a`,
 go install github.com/qordjr2037-ctrl/spf-lookup-counter@latest
 ```
 
+Or with Node 18+, no install: `npx spf-lookup-counter example.com` ([npm package](https://www.npmjs.com/package/spf-lookup-counter), source in [`npm/`](npm/)).
+
 No install? Use the browser version: [SPF, DKIM and DMARC checker](https://qordjr2037-ctrl.github.io/b2b-free-tools/spf-dkim-dmarc-checker/).
 
 ## GitHub Action

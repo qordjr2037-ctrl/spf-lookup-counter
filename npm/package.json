@@ -1,0 +1,45 @@
+{
+  "name": "spf-lookup-counter",
+  "version": "1.0.0",
+  "description": "Count the DNS lookups an SPF record really costs (RFC 7208 10-lookup limit, nested includes, void lookups) before receivers return permerror. CLI (npx) and API, zero dependencies.",
+  "main": "index.js",
+  "bin": {
+    "spf-lookup-counter": "cli.js"
+  },
+  "files": [
+    "cli.js",
+    "index.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "spf",
+    "spf-record",
+    "spf-lookup",
+    "spf-checker",
+    "permerror",
+    "too-many-dns-lookups",
+    "dmarc",
+    "dkim",
+    "email-deliverability",
+    "dns",
+    "email-authentication",
+    "rfc7208",
+    "microsoft-365",
+    "google-workspace"
+  ],
+  "homepage": "https://qordjr2037-ctrl.github.io/b2b-free-tools/spf-dkim-dmarc-checker/?ref=npm",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/qordjr2037-ctrl/spf-lookup-counter.git",
+    "directory": "npm"
+  },
+  "bugs": {
+    "url": "https://github.com/qordjr2037-ctrl/spf-lookup-counter/issues"
+  },
+  "author": "DeskWorks",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
+}
