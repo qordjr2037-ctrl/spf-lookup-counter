@@ -8,12 +8,20 @@
     "source": "github",
     "subfolder": "npm"
   },
-  "version": "1.1.0",
+  "version": "1.1.2",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "spf-lookup-counter",
       "version": "1.1.0",
+      "transport": {
+        "type": "stdio"
+      }
+    },
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/qordjr2037-ctrl/spf-lookup-counter/releases/download/v1.1.2/spf-lookup-counter-1.1.2.mcpb",
+      "fileSha256": "95f9f8a303a760f567b9692bae190e06fb610ed719b3b7b638df6ca27333373d",
       "transport": {
         "type": "stdio"
       }
