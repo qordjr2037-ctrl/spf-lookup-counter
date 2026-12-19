@@ -1,7 +1,7 @@
 'use strict';
 const dns = require('node:dns');
 
-const VERSION = '1.0.0';
+const VERSION = '1.1.0';
 const NOT_FOUND = new Set(['ENOTFOUND', 'ENODATA', 'NXDOMAIN', 'ENONAME']);
 
 function withTimeout(p, ms, what) {

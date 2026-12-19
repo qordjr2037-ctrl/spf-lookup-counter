@@ -91,3 +91,11 @@ Need the whole sending setup fixed and monitored (SPF, DKIM, DMARC reports, boun
 ## License
 
 MIT
+
+## MCP server (for Claude, Cursor, VS Code agents)
+
+```json
+{ "mcpServers": { "spf-lookup-counter": { "command": "npx", "args": ["-y", "-p", "spf-lookup-counter", "spf-lookup-counter-mcp"] } } }
+```
+
+Tools: `count_spf_lookups` (domains, limit, resolver) and `check_dmarc` (domain). Listed in the MCP Registry as `io.github.qordjr2037-ctrl/spf-lookup-counter`.
