@@ -2,6 +2,9 @@
 
 [![Glama MCP Server](https://glama.ai/mcp/servers/qordjr2037-ctrl/spf-lookup-counter/badges/score.svg)](https://glama.ai/mcp/servers/qordjr2037-ctrl/spf-lookup-counter)
 
+> **Try it in your browser (5 seconds, no login, free MxToolbox / EasyDMARC alternative):**
+> [Live SPF / DKIM / DMARC 10-Lookup Checker](https://qordjr2037-ctrl.github.io/b2b-free-tools/spf-dkim-dmarc-checker/?utm_source=gh-readme) · [Fix SPF Permerror Guide](https://qordjr2037-ctrl.github.io/b2b-free-tools/fix-spf-permerror-too-many-dns-lookups/?utm_source=gh-readme) · [Compare vs MxToolbox & EasyDMARC](https://qordjr2037-ctrl.github.io/b2b-free-tools/spf-dkim-dmarc-checker-vs-mxtoolbox-easydmarc/?utm_source=gh-readme)
+
 Count the DNS lookups your SPF record really costs, before receivers return `permerror`.
 
 RFC 7208 section 4.6.4 allows at most **10 DNS-querying terms** (`include`, `a`, `mx`, `ptr`, `exists`, `redirect`) across the whole evaluation, nested includes included, and at most **2 void lookups**. Past either limit, SPF fails with `permerror` and DMARC treats the message as unaligned. Most SPF problems in Microsoft 365, Google Workspace and helpdesk setups come from stacking a few vendor includes that each hide 4 to 6 extra lookups.
